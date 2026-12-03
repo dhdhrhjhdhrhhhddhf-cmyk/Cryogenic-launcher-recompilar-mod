@@ -1,0 +1,33 @@
+name: Compilar cmod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Instalar partes do Android SDK
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Baixar a API do CryoMod
+        run: git clone --depth 1 https://github.com/RussoViller/Cryogenic-Launcher.git launcher
+
+      - name: Compilar
+        run: bash build.sh
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modos-cmod
+          path: out/modos.cmod

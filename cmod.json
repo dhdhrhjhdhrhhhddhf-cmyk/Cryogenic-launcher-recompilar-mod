@@ -1,0 +1,11 @@
+{
+  "id": "modos.cryo",
+  "name": "Modos",
+  "version": "1.0.0",
+  "author": "Modos",
+  "description": "Modos de desempenho, economia de bateria e resfriar o celular, com opções configuráveis.",
+  "main": "com.modos.cryo.ModosMod",
+  "gameMain": "com.modos.cryo.ModosGame",
+  "sidebar": true,
+  "apiVersion": 2
+}
