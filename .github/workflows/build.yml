@@ -22,6 +22,9 @@ jobs:
       - - name: Aceitar licenças do Android SDK
   run: yes | sdkmanager --licenses
 
+- name: Aceitar licenças do Android SDK
+  run: yes | sdkmanager --licenses
+
 - name: Instalar partes do Android SDK
   run: sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
 
