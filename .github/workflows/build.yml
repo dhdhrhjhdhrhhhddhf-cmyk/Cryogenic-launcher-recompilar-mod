@@ -19,8 +19,11 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - name: Instalar partes do Android SDK
-        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - - name: Aceitar licenças do Android SDK
+  run: yes | sdkmanager --licenses
+
+- name: Instalar partes do Android SDK
+  run: sdkmanager --sdk_root="$ANDROID_HOME" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Baixar a API do CryoMod
         run: git clone --depth 1 https://github.com/RussoViller/Cryogenic-Launcher.git launcher
