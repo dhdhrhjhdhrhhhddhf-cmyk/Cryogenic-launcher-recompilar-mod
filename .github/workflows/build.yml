@@ -16,7 +16,6 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
 
       - name: Instalar partes do Android SDK
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
